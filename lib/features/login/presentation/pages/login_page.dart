@@ -2,7 +2,11 @@ import 'package:campus_connect/core/design/themes/colors.dart';
 import 'package:campus_connect/core/utils/image_strings.dart';
 import 'package:campus_connect/core/utils/sizes.dart';
 import 'package:campus_connect/core/utils/spacing_styles.dart';
+import 'package:campus_connect/features/home/presentation/pages/home_page.dart';
+import 'package:campus_connect/features/login/presentation/pages/cadastro_page.dart';
+import 'package:campus_connect/routes.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class LoginPage extends StatelessWidget {
   const LoginPage({super.key});
@@ -41,7 +45,17 @@ class LoginPage extends StatelessWidget {
                         const SizedBox(
                           height: TSizes.sm,
                         ),
-                        TextFormField(),
+                        Container(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(14),
+                            color: Colors.white,
+                          ),
+                          child: TextFormField(
+                            cursorColor: Colors.black,
+                            style: TextStyle(color: Colors.black),
+                            keyboardType: TextInputType.emailAddress,
+                          ),
+                        ),
                         const SizedBox(
                           height: TSizes.spaceBtwItens,
                         ),
@@ -52,8 +66,16 @@ class LoginPage extends StatelessWidget {
                         const SizedBox(
                           height: TSizes.sm,
                         ),
-                        TextFormField(
-                          obscureText: true,
+                        Container(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(14),
+                            color: Colors.white,
+                          ),
+                          child: TextFormField(
+                            cursorColor: Colors.black,
+                            style: TextStyle(color: Colors.black),
+                            obscureText: true,
+                          ),
                         ),
                         Align(
                           alignment: Alignment.centerRight,
@@ -73,11 +95,13 @@ class LoginPage extends StatelessWidget {
                             width: MediaQuery.of(context).size.width,
                             height: 55,
                             child: ElevatedButton(
-                                onPressed: () {},
+                                onPressed: () {
+                                  Get.to(HomePage());
+                                },
                                 style: ButtonStyle(
-                                    backgroundColor: WidgetStateProperty.all(
+                                    backgroundColor: MaterialStateProperty.all(
                                         TColors.buttonBackground)),
-                                child: const Text('Acessar'))),
+                                child: const Text('Acessar', style: TextStyle(color: Colors.white)))),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -86,7 +110,9 @@ class LoginPage extends StatelessWidget {
                                   fontSize: 12,
                                 )),
                             TextButton(
-                                onPressed: () {},
+                                onPressed: () {
+                                  Get.to(const CadastroPage());
+                                },
                                 child: const Text(
                                   'Se inscreva aqui',
                                   style: TextStyle(
