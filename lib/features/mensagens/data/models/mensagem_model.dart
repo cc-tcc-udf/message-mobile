@@ -32,6 +32,7 @@ class MessageData {
   final String summary;
   final String status;
   final String message;
+  final String responsible;
   final List<dynamic> attachments;
   final List<LinkData> links;
 
@@ -41,6 +42,7 @@ class MessageData {
     required this.summary,
     required this.status,
     required this.message,
+    required this.responsible,
     required this.attachments,
     required this.links,
   });
@@ -52,6 +54,7 @@ class MessageData {
       summary: json['summary'] as String,
       status: json['status'] as String,
       message: json['message'] as String,
+      responsible: json['responsible'] as String,
       attachments: json['attachments'] as List<dynamic>,
       links: (json['links'] as List<dynamic>).map((item) => LinkData.fromJson(item)).toList(),
     );
@@ -64,6 +67,7 @@ class MessageData {
       'summary': summary,
       'status': status,
       'message': message,
+      'responsible': responsible,
       'attachments': attachments,
       'links': links.map((item) => item.toJson()).toList(),
     };
@@ -74,13 +78,11 @@ class LinkData {
   final int id;
   final String title;
   final String link;
-  final int idMsg;
 
   LinkData({
     required this.id,
     required this.title,
     required this.link,
-    required this.idMsg,
   });
 
   factory LinkData.fromJson(Map<String, dynamic> json) {
@@ -88,7 +90,6 @@ class LinkData {
       id: json['id'] as int,
       title: json['title'] as String,
       link: json['link'] as String,
-      idMsg: json['id_msg'] as int,
     );
   }
 
@@ -97,7 +98,6 @@ class LinkData {
       'id': id,
       'title': title,
       'link': link,
-      'id_msg': idMsg,
     };
   }
 }
